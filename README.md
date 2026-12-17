@@ -73,8 +73,9 @@ while Drover restarts.
 ## Privacy
 
 Drover sends nothing about you anywhere: no analytics, no telemetry, no crash
-reports. The only request it makes on its own is the update check to this
-repository.
+reports. On its own it only checks this repository for updates. Everything
+else it connects to is something you set up: the code hosts you sign in to
+and the agents you run.
 
 ## Licence
 
