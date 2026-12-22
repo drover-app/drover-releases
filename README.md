@@ -1,83 +1,78 @@
 # Drover
 
-Drover is a desktop workspace for coding agents: terminals, agents, editor,
-git and review in one window.
+Drover is a desktop app for running coding agents side by side. See which one
+is working, which needs you and which has finished, in one window.
 
-This repository only holds the installers and the update feed. Download the
-latest version from **[Releases](../../releases/latest)**.
+It is an early beta, and it is free for everyone, companies included.
+
+## Download
 
 | System | File |
 |---|---|
-| macOS, Apple Silicon (M1 and later) | `Drover_x.y.z_aarch64.dmg` |
-| macOS, Intel | `Drover_x.y.z_x64.dmg` |
-| Windows 10 and 11 (64-bit) | `Drover_x.y.z_x64-setup.exe` |
-| Linux (Debian, Ubuntu) | `drover_x.y.z_amd64.deb` |
-| Linux (any distribution) | `Drover_x.y.z_amd64.AppImage` |
+| macOS, Apple Silicon (M1 and later) | [Drover-macOS-AppleSilicon.dmg](https://github.com/drover-app/drover-releases/releases/latest/download/Drover-macOS-AppleSilicon.dmg) |
+| macOS, Intel | [Drover-macOS-Intel.dmg](https://github.com/drover-app/drover-releases/releases/latest/download/Drover-macOS-Intel.dmg) |
+| Windows 10 and 11 (64-bit), preview | [Drover-Windows-x64-setup.exe](https://github.com/drover-app/drover-releases/releases/latest/download/Drover-Windows-x64-setup.exe) |
+| Debian, Ubuntu (64-bit), preview | [Drover-Linux-x64.deb](https://github.com/drover-app/drover-releases/releases/latest/download/Drover-Linux-x64.deb) |
+| Fedora, RHEL (64-bit), preview | [Drover-Linux-x64.rpm](https://github.com/drover-app/drover-releases/releases/latest/download/Drover-Linux-x64.rpm) |
+| Other Linux (64-bit), preview | [Drover-Linux-x64.AppImage](https://github.com/drover-app/drover-releases/releases/latest/download/Drover-Linux-x64.AppImage) |
 
-## The first time you open it
+These links always give you the newest version. What changed is in the
+[release notes](https://github.com/drover-app/drover-releases/releases), and
+each release has a `SHA256SUMS` file to check your download.
 
-The installers are not yet signed with an Apple or Microsoft certificate, so
-your system warns you the first time. This is expected. You only do these
-steps once; updates inside Drover are signed and checked before they install.
+Previews are tested much less than the macOS version. Drover's source code is
+not public: this repository holds the installers and the update feed.
+
+## Install
 
 ### macOS
 
-1. Open the `.dmg` and drag **Drover** to **Applications**.
-2. Open Drover from Applications. macOS says it "can't be opened" (or that it
-   is "damaged", if you downloaded it with Safari). Click **Done**.
-3. Open **System Settings > Privacy & Security**, scroll down to the message
-   about Drover and click **Open Anyway**. Confirm with your password or
-   Touch ID.
-4. Drover opens. From now on it opens normally.
+macOS 13 or later. Drover is signed by Pedro Duque and checked by Apple.
 
-If you prefer the Terminal, this does the same as step 3:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/Drover.app
-```
+1. Open the `.dmg` and drag **Drover** into your Applications folder.
+2. Open Drover from Applications. The first time, macOS says it was downloaded
+   from the internet. Choose **Open**.
 
 ### Windows
 
-1. Your browser may say the file "isn't commonly downloaded". Choose
-   **Keep** (in Edge: **...** > **Keep** > **Keep anyway**).
-2. Run the installer. Windows shows **"Windows protected your PC"**. Click
-   **More info**, then **Run anyway**.
-3. Follow the installer. Drover is installed for your user only (no
-   administrator rights needed) and adds the `drover` command to your PATH.
-   Open a new terminal to use it.
+The installer is not signed yet, so Windows warns you the first time.
+
+1. Run the installer. Windows says it protected your PC.
+2. Choose **More info**, then **Run anyway**.
+
+Drover installs for your user only and needs no administrator rights. To use
+the `drover` command, open a new terminal.
 
 ### Linux
 
-**Debian / Ubuntu:**
+Run the line for your file, in the folder you downloaded it to:
 
 ```sh
-sudo apt install ./drover_x.y.z_amd64.deb
+sudo apt install ./Drover-Linux-x64.deb
+sudo dnf install ./Drover-Linux-x64.rpm
+chmod +x Drover-Linux-x64.AppImage && ./Drover-Linux-x64.AppImage
 ```
 
-**AppImage** (any distribution):
+## Before you start
 
-```sh
-chmod +x Drover_x.y.z_amd64.AppImage
-./Drover_x.y.z_amd64.AppImage
-```
-
-If the AppImage does not start, install FUSE 2 (`sudo apt install libfuse2`
-on Ubuntu 22.04 and later).
+- You need at least one coding agent, such as Claude Code, Codex or
+  Antigravity.
+- **Open only projects you trust.** A `.git` folder that came in an archive can
+  run programs.
 
 ## Updates
 
-Drover checks this repository for new versions. When one is out, a card in
-the bottom right corner offers **Update**. Your running agents keep running
-while Drover restarts.
+Drover looks for new versions here and tells you when one is ready. It never
+installs one by itself, and your agents keep running while the app restarts.
 
 ## Privacy
 
-Drover sends nothing about you anywhere: no analytics, no telemetry, no crash
-reports. On its own it only checks this repository for updates. Everything
-else it connects to is something you set up: the code hosts you sign in to
-and the agents you run.
+Drover sends us nothing: no analytics, no telemetry, no crash reports. It
+connects to this repository for updates, and to the services you set up, such
+as GitHub or GitLab. Your agents connect to their own providers.
 
 ## Licence
 
-Drover is licensed under Apache-2.0. See the `LICENSE` and `NOTICE` files
-included with each release.
+Drover is free to use at home and at work. It is not open source. The full
+licence, and those of the open source parts, are in the app under Settings,
+About.
